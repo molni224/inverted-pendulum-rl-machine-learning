@@ -3,7 +3,7 @@
 int main()
 {
 Renderer renderer;
-Pendulum pendulum(sf::Vector2f{200,sf::radians(PI)}, renderer.windowSize);
+Pendulum pendulum(sf::Vector2f{200,sf::radians(PI)}, renderer.get_window_size());
 
 NeuralNetwork network({5, 32, 32, 2});
 Agent actor(network);

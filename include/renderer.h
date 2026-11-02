@@ -13,13 +13,14 @@ class Renderer
 {
 private:
     sf::RenderWindow window;
+    sf::Vector2f windowSize;
 
     public:
     float dt;
-    sf::Vector2f windowSize;
     Renderer();
     sf::RenderWindow& get_window();
     void run(Environment& env, Agent& actor);
+    sf::Vector2f get_window_size() const {return windowSize;};
 };
 
 
