@@ -11,6 +11,10 @@ NeuralNetwork::NeuralNetwork(const std::vector<int>& architecture) : architectur
 
         weights.emplace_back(std::vector<float>(input_size * output_size));
         bias.push_back(std::vector<float>(output_size, 0.0f)); // initialize bias vectors to 0.0f
+
+        grad_w.emplace_back(std::vector<float>(input_size * output_size));
+        grad_b.push_back(std::vector<float>(output_size, 0.0f)); // initialize bias vectors to 0.0f
+
         cache.activation.push_back({});
         cache.pre_activation.push_back({});
     }
@@ -87,7 +91,7 @@ std::vector<float> NeuralNetwork::softmax(const std::vector<float>& input)
 }
 
 //forwardpass of networks from inputlayer to output layer
-//return non activated output layer
+//return non activated output layer 
 std::vector<float> NeuralNetwork::forwardpass(const P_state& state)
 {
     float temp_sum;
@@ -165,4 +169,29 @@ std::vector<float> NeuralNetwork::forwardpass_cached(const P_state& state)
     }
     output = layer;
     return output;
+}
+
+void NeuralNetwork::backpass(const std::vector<float>& output_gradient)
+{
+    const std::vector<float> input_state(cache.inputs.data(),cache.inputs.data()+architecture[0]);
+    for (int layer = static_cast<int>(weights.size())-1; layer >= 0; layer--)
+    {
+        const int neurons_in = architecture[layer];
+        const int neurons_out = architecture[layer+1];
+
+        const std::vector<float>& layer_input = (layer == 0) ? input_state : cache.activation[layer - 1];
+        std::vector input_grad(neurons_in, 0.0f);
+
+        for (int out_neurons = 0; out_neurons < neurons_out; out_neurons++)
+        {
+            const float neuron_grad = output_gradient[out_neurons];
+            grad_b[layer][out_neurons] = neuron_grad;
+
+            for (int in_neurons = 0; in_neurons<neurons_in; in_neurons++)
+            {
+                const int weight_index = out_neurons * neurons_in + in_neurons;
+
+            }
+        }
+    }
 }

@@ -14,6 +14,8 @@ private:
     std::vector<int> architecture;
     std::vector<std::vector<float>> weights;
     std::vector<std::vector<float>> bias;
+    std::vector<std::vector<float>> grad_w;   // same shape as weights
+    std::vector<std::vector<float>> grad_b;   // same shape as bias
     ForwardsCache cache;
    
     
@@ -23,8 +25,9 @@ private:
     
 public:
     static float ReLU(float x);
+    static float ReLu_derivative(float x) {/*nothing yet*/ return x*0.f;};
     static std::vector<float> softmax(const std::vector<float>& input);
-    NeuralNetwork(const std::vector<int>& architecture);
+    explicit NeuralNetwork(const std::vector<int>& architecture);
     void validate_architecture(const std::vector<int>& architecture);
 
     void clear_cache() {cache.clear();}
@@ -32,9 +35,8 @@ public:
     
     std::vector<float> forwardpass(const P_state& input);
     std::vector<float> forwardpass_cached(const P_state& input);
-    void backwardpass();
+    void backpass(const std::vector<float>& output_gradient);
     float loss_func();
-    void backpass();
 };
 
 
