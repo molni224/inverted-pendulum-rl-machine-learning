@@ -28,7 +28,7 @@ void Pendulum::reset()
     this->box_acceleration = 0;
 }
 
-float Pendulum::get_angle()
+float Pendulum::get_angle() const
 {
     //base vector for angle calc
     sf::Vector2f BASEVECTOR {0,1};
@@ -41,7 +41,7 @@ float Pendulum::get_angle()
 
 }
 
-P_state Pendulum::get_state()
+P_state Pendulum::get_state() const
 {
     //float v_max = sqrt(GRAVITY*1000); = 958,64488
     static constexpr float v_max = 958.64488f;
@@ -55,9 +55,10 @@ P_state Pendulum::get_state()
 };
 }
 
-void Pendulum::pen_draw(sf::RenderWindow& window)
+void Pendulum::pen_draw(sf::RenderWindow& window) const
 {
     //line
+    sf::Vertex line[2];
     line[0].position = box.getPosition();
     line[1].position = ball.getPosition();
     window.draw(line, 2, sf::PrimitiveType::Lines);
@@ -119,7 +120,7 @@ void Pendulum::pen_movement(float dt)
     float d_coafficient = 0.001f;
     //vector for calcuating force direction
     sf::Vector2f calc_direction = (ball.getPosition()-box.getPosition());
-
+    
     //90 degrees Formula: \((x, y) \rightarrow (y, -x)\) dir.angleTo(BASEVECTOR).asDegrees()
     sf::Vector2f dir = {calc_direction.y,-calc_direction.x};
     
@@ -143,22 +144,11 @@ void Pendulum::pen_movement(float dt)
     float a = F/MASS;
     float inertial_acceleration = (sin_theta)*(box_acceleration*MASS)/MASS;
 
-
     // vel with air resistance
     local_v += (a - d_coafficient*local_v*abs(local_v)-(inertial_acceleration))*dt;
     this->v = local_v;
-    //float local_omega = local_v/length;
-    //theta -= local_omega*dt;
-    //sf::Vector2f pos = {length,sf::radians(theta)};
-    
-    
-
-    //std::cout << get_angle() << " | ";// << "|" << direction.y << "\n";
-
 
     ball.move(local_v*dir*dt);
-
-    //ball.setPosition(pos);
 }
 
 void Pendulum::movement(float dt)
