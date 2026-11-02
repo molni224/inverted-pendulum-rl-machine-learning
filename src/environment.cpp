@@ -9,7 +9,7 @@ void Environment::pen_draw(sf::RenderWindow& window)
 
 float Environment::get_reward(const P_state& state)
 {
-    float reward = -state.cosangle - 0.001f*std::pow(state.v,2) - 0.0001f*std::pow(state.box_v, 2);
+    float reward = -state.cosangle - 0.001f*std::pow(state.v_norm,2) - 0.0001f*std::pow(state.box_v_norm, 2);
     return reward;
 }
 
