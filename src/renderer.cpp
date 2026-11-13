@@ -42,6 +42,7 @@ while (window.isOpen())
     bool done = result.done;
     if (done)
     {
+        actor.train_on_episode(traj, 0.99f, 0.001f);
         state = env.reset();
         traj.clear();
         done = false;
