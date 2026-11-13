@@ -3,6 +3,7 @@
 #include "network.h"
 #include <algorithm>
 #include "structs.h"
+#include "trajectory.h"
 #include <iostream>
 
 struct ActionResult
@@ -31,7 +32,7 @@ public:
     explicit Agent(NeuralNetwork& actor);
 
     ActionResult get_action(const P_state& state, float base_force);
-
+    void train_on_episode(Trajectory traj, float gamma_discount, float l_rate);
     std::vector<float> get_output_gradient(AgentType agent, float raw_sample_t, float discounter_future_rewards);
     const NeuralNetwork& get_network() const {return actor;};
     void clear_network_cache() {actor.clear_cache();}

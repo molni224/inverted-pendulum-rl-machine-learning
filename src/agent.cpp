@@ -25,6 +25,21 @@ ActionResult Agent::get_action(const P_state& state, float base_force)
     return {force, sample, log_prob, z};
 }
 
+void Agent::train_on_episode(Trajectory traj, float gamma_discount, float l_rate)
+{
+    std::vector<float> future_return = traj.compute_returns(gamma_discount);
+    Trajectory::normalize(future_return);
+
+    for (size_t t = 0; t < traj.size(); ++t)
+    {
+        actor.forwardpass_cached(traj.states[t]);   // cache must match step t
+        std::vector<float> output_grad =
+            get_output_gradient(AgentType::ACTOR, traj.raw_samples[t], future_return[t]);
+        actor.backpass(output_grad);                // adds into weight_grad / bias_grad
+    }
+    actor.apply_gradients(l_rate, 1.0f / (float)traj.size());
+}
+
 std::vector<float> Agent::get_output_gradient(AgentType agent, float raw_sample_t, float discounter_future_rewards)
 {
     switch (agent)
