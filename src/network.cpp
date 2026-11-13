@@ -190,7 +190,8 @@ void NeuralNetwork::backpass(const std::vector<float>& output_gradient)
             for (int in_neurons = 0; in_neurons<neurons_in; in_neurons++)
             {
                 const int weight_index = out_neurons * neurons_in + in_neurons;
-
+                grad_w[layer][weight_index] += neuron_grad * layer_input[neurons_in];
+                input_grad[neurons_in] += weights[layer][weight_index] * neuron_grad;
             }
         }
     }
