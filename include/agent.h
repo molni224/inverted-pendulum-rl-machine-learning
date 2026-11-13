@@ -8,8 +8,8 @@
 
 struct ActionResult
 {
-    float raw_sample;
     float force;
+    float raw_sample;
     float log_prob;
     float z;
 };

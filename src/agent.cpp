@@ -49,7 +49,7 @@ std::vector<float> Agent::get_output_gradient(AgentType agent, float raw_sample_
         const std::vector<float>& output = actor.get_cache().pre_activation.back();
         float mu    = std::tanh(output[0]);
         float t     = std::tanh(output[1]);
-        float sigma = std::exp(Agent::log_std_constant + t);
+        float sigma = std::exp(-Agent::log_std_constant + t);
         float z     = (raw_sample_t - mu) / sigma;
 
         float d0 = -discounter_future_rewards * (z / sigma) * (1.0f - mu * mu);
