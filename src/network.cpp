@@ -171,6 +171,22 @@ std::vector<float> NeuralNetwork::forwardpass_cached(const P_state& state)
     return output;
 }
 
+void NeuralNetwork::zero_grad()
+{
+    for (auto& g : grad_w) std::fill(g.begin(), g.end(), 0.0f);
+    for (auto& g : grad_b) std::fill(g.begin(), g.end(), 0.0f);
+}
+
+void NeuralNetwork::apply_gradients(float lr, float scale)
+{
+    for (size_t l = 0; l < weights.size(); l++)
+    {
+        for (size_t i = 0; i < weights[l].size(); i++) weights[l][i] -= lr * scale * grad_w[l][i];
+        for (size_t i = 0; i < bias[l].size(); i++)    bias[l][i]    -= lr * scale * grad_b[l][i];
+    }
+    zero_grad();
+}
+
 void NeuralNetwork::backpass(const std::vector<float>& output_gradient)
 {
     const std::vector<float> input_state(cache.inputs.data(),cache.inputs.data()+architecture[0]);

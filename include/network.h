@@ -35,6 +35,8 @@ public:
     
     std::vector<float> forwardpass(const P_state& input);
     std::vector<float> forwardpass_cached(const P_state& input);
+    void zero_grad();
+    void apply_gradients(float lr, float scale);
     void backpass(const std::vector<float>& output_gradient);
     float loss_func();
 };
