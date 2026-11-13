@@ -22,14 +22,13 @@ struct StepResult
 
 struct ForwardsCache
 {
-    std::vector<P_state> inputs;
+    P_state inputs;
     std::vector<std::vector<float>> pre_activation;
     std::vector<std::vector<float>> activation;
 
 
     void clear()
     {
-        inputs.clear();
     for (size_t i = 0; i < pre_activation.size(); i++)
     {
         pre_activation[i].clear();

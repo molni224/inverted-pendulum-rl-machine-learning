@@ -135,7 +135,7 @@ std::vector<float> NeuralNetwork::forwardpass_cached(const P_state& state)
     std::vector<float> input(state.data, state.data + 5);
     std::vector<float> output(state.data, state.data + 5);
 
-    cache.inputs.push_back(state);
+    cache.inputs = state;
     
 
     for (size_t a = 1; a < architecture.size()-1; a++)
@@ -189,7 +189,7 @@ void NeuralNetwork::apply_gradients(float lr, float scale)
 
 void NeuralNetwork::backpass(const std::vector<float>& output_gradient)
 {
-    const std::vector<float> input_state(cache.inputs.data(),cache.inputs.data()+architecture[0]);
+    const std::vector<float> input_state(cache.inputs.data,cache.inputs.data + architecture[0]);
     for (int layer = static_cast<int>(weights.size())-1; layer >= 0; layer--)
     {
         const int neurons_in = architecture[layer];
